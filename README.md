@@ -1,90 +1,69 @@
-# ARIS Reader
+# ARIS Reader · 0.9.6 Beta
 
-**Local book and text narration for Windows | Локальная озвучка книг и текстов для Windows**
+**Local audiobook studio for Windows | Локальная студия аудиокниг для Windows**
 
-[English](#english) · [Русский](#русский) · [Development log / Бортжурнал](DEVLOG.md) · [Boosty](https://boosty.to/arisproject/posts/2f0e86a5-9eb5-4bed-b3c6-df5ddb7667a3)
+[English](#english) · [Русский](#русский) · [User guide (EN)](docs/GUIDE_EN.md) · [Инструкция (RU)](docs/GUIDE_RU.md) · [Development log / Бортжурнал](DEVLOG.md) · [Boosty](https://boosty.to/arisproject)
 
-> **Development preview / В разработке.** This repository currently documents the project and its experiments. The installer, source code and model weights have not been released yet.  
-> Пока здесь описание и результаты экспериментов. Установщик, исходный код и веса моделей ещё не опубликованы.
+> **First public beta / Первая публичная бета.** Tested on one developer PC, not on independent computers yet. Full automatic setup on a machine without Python, FFmpeg or downloaded model files is not independently verified. Please report successes and issues.
+>
+> Проверено на одном ПК разработчика, на других компьютерах пока нет. Автоматическая установка на действительно чистой Windows без Python, FFmpeg и модели ещё не прошла независимую проверку. Просим сообщать об успешных запусках и проблемах.
 
 ## English
 
-### Why I started
+ARIS Reader grew from a simple wish: listen to books locally, with different voices for the narrator and characters, at a comfortable pace, without a recurring subscription or advertisements.
 
-Most of my projects begin with an everyday problem. I wanted to turn books and text into audio, listen at a comfortable pace and avoid relying on an internet connection. Some narration services seemed too expensive; others disappointed me with misplaced word stress, unnatural pauses or the same voice for every character.
+### What the beta can do
+- Open Russian TXT and FB2 files, split into chapters and identify obvious dialogue tags.
+- Manually assign characters; review uncertain lines, create new characters and preview voices.
+- Use the official Qwen3-TTS VoiceDesign model locally, on CPU, with one or several cores.
+- Narrate chapters or a whole book, pause and resume, show progress and time estimates.
+- Play previously generated audio and export MP3/WAV, by chapter or as a complete book, at 0.75×, 1×, 1.25× or 1.5×.
+- Keep a local library and resume listening from the saved place.
+- Switch the interface between Russian and English. Russian narration is the tested language; the beta is not a promise of full multilingual narration.
 
-So I decided to build a tool for my own use: **ARIS Reader**.
+### Tested system
+Windows 10 x64, Intel Core i5-4590 (4 cores, AVX2), 16 GB RAM. CPU narration needs no discrete GPU. We recommend 20 GB of free storage; the voice model is approximately 4.52 GB and the measured installed runtime is about 1.32 GiB. Windows 11 x64 is expected to work but has not yet been verified. Android, iPadOS and Windows ARM are not supported. Less RAM and other CPUs have not been independently tested.
 
-### What the prototype can do
+### Getting started
+Download the official setup (about 34.5 MB) from [Releases](https://github.com/grusvitos-commits/ARIS-Reader/releases). Install to your chosen folder. Click Models → Prepare automatically. This downloads missing components from their official sources. The application can run offline after setup. Initial downloads require internet. [Illustrated guide](docs/GUIDE_EN.md).
 
-- Produce speech locally from Russian text, after the necessary models are installed.
-- Predict word stress in context before synthesis.
-- Assign different reference voices to narrator and dialogue segments; review roles manually.
-- Check generated audio against the expected stress markings.
-- Play audio at speeds from 1× to 2×.
-- Run in a low-priority, single-CPU-core background mode or a normal mode.
-- Export narrated audio.
+![Setup wizard](docs/screenshots/en-setup.png)
 
-The pipeline combines RUAccent Large for stress prediction, a Russian stress-aware Qwen3-TTS model for synthesis, and Meter2 for acoustic checks. The checks measure agreement with expected stress markings; they do not prove that every word is linguistically correct.
+### Beta limitations
+The supported default voice model is the official Qwen3-TTS-12Hz-1.7B-VoiceDesign (Apache-2.0). External local VoiceDesign models must have the compatible architecture and are not guaranteed. Other architectures need adaptation. The local role-analysis Qwen2.5/llama.cpp profile is optional and is not downloaded by the default wizard. Manual role review works without it. Experimental automatic word-stress prediction, stress-aware fine-tunes and Meter2 acoustic checks seen in earlier research logs are not included in this public beta. Synthesis is computationally intensive; measured speed varies by CPU, text and configuration.
 
-### Real test on modest hardware
-
-| Metric | Measured result |
-|---|---:|
-| Processor | Intel Core i5-4590 (4 cores / 4 threads) |
-| RAM | 16 GB |
-| Graphics card | NVIDIA GT 1030, 2 GB (CPU used for synthesis) |
-| Text | 1,446 words, 9,320 characters |
-| Output | 12:32 of MP3 audio |
-| Background profile | One CPU core |
-| Overall processing time | 2 h 51 min 41 s |
-| Average CPU load during synthesis | 24.1% of total CPU capacity |
-
-The computer remained usable during the test. These are measurements from a particular run, not performance promises. See the [development log](DEVLOG.md) for the full breakdown.
-
-### What comes next
-
-Finish the Windows interface, improve ambiguous-word handling and role recognition, test chapter navigation and recovery, then prepare a clean-PC installer with a verified model-download workflow. A public release depends on testing and reviewing component/model redistribution rights.
-
-Feedback and suggestions are welcome in [Issues](https://github.com/grusvitos-commits/ARIS-Reader/issues) and on [Boosty](https://boosty.to/arisproject). The separate Android notebook project lives at [ARIS Notebook](https://github.com/grusvitos-commits/ARIS-Updates).
+### Feedback
+If you installed ARIS Reader and it works, please tell us! A short “works on my PC” is valuable. If you have an issue, describe the Windows version, CPU, RAM, stage, and error (do not include private book text or personal paths). [GitHub Issues](https://github.com/grusvitos-commits/ARIS-Reader/issues) · [Boosty](https://boosty.to/arisproject).
 
 ## Русский
 
-### Как появилась идея
+ARIS Reader начался с простой идеи: слушать книги локально, разными голосами для рассказчика и персонажей, в удобном темпе, без подписки и рекламы.
 
-Все мои проекты начинаются примерно одинаково: сталкиваюсь с какой-то проблемой и думаю, а что, если попробовать решить её самому? Хотелось превращать книги и тексты в аудио, слушать их в удобном темпе и не зависеть от интернета. Одни сервисы казались слишком дорогими, другие не устраивали качеством: неправильные ударения, неестественные паузы и один голос на всех персонажей.
+### Возможности бета-версии
+- Открытие TXT/FB2, разбивка на главы и первичное определение очевидных диалогов.
+- Ручное назначение героев, проверка спорных реплик, добавление персонажей и предпрослушивание голосов.
+- Локальная озвучка официальной Qwen3-TTS VoiceDesign на процессоре, с выбором количества используемых ядер.
+- Озвучка отдельных глав, очереди или всей книги, пауза и продолжение, прогресс и оценка времени.
+- Встроенный плеер и экспорт MP3/WAV по главам или одним файлом, скорости 0,75×, 1×, 1,25× и 1,5×.
+- Личная локальная библиотека и сохранение места прослушивания.
+- Интерфейс на русском и английском. Озвучка проверена на русском; полная многоязычность пока не обещается.
 
-Так появилась идея **ARIS Reader**, локальной читалки для Windows.
+### Проверенная конфигурация
+Windows 10 x64, Intel Core i5-4590 (4 ядра, AVX2), 16 ГБ ОЗУ. Для синтеза на CPU дискретная видеокарта не нужна. Рекомендуем 20 ГБ свободного места: голосовая модель занимает около 4,52 ГБ, установленная среда около 1,32 ГиБ. Windows 11 x64 ожидается совместимой, но отдельно не проверена. Android, iPadOS и Windows ARM не поддерживаются. Меньший объём оперативной памяти и другие процессоры пока независимо не тестировались.
 
-### Что уже умеет прототип
+### Первый запуск
+Скачайте установщик (около 34,5 МБ) из [Releases](https://github.com/grusvitos-commits/ARIS-Reader/releases). Установите в выбранную папку. Нажмите «Модели» → «Начать подготовку». Недостающие компоненты загружаются из официальных источников. После подготовки можно работать офлайн. Для первой загрузки нужен интернет. [Иллюстрированная инструкция](docs/GUIDE_RU.md).
 
-- Озвучивать русские тексты локально после установки необходимых моделей.
-- Расставлять ударения с учётом контекста.
-- Назначать разные голоса рассказчику и персонажам, проверять роли вручную.
-- Проверять получившуюся речь на соответствие ожидаемым ударениям.
-- Воспроизводить аудио со скоростью от 1× до 2×.
-- Работать в фоновом режиме на одном ядре с низким приоритетом или в обычном режиме.
-- Сохранять аудиофайл.
+![Мастер подготовки](docs/screenshots/ru-setup.png)
 
-RUAccent Large подготавливает ударения, русскоязычный вариант Qwen3-TTS озвучивает текст, Meter2 оценивает соответствие ударений в аудио заданной разметке. Совпадение с разметкой не означает, что все ударения безошибочны.
+### Ограничения бета-версии
+Поддерживается официальная Qwen3-TTS-12Hz-1.7B-VoiceDesign (Apache-2.0). Свои VoiceDesign-модели должны иметь совместимую архитектуру, их работоспособность не гарантируется. Для других архитектур потребуется адаптация. Локальный Qwen2.5/llama.cpp для анализа ролей необязателен и по умолчанию не скачивается; вручную проверить роли можно без него. Экспериментальная автоматическая расстановка ударений, дообученные модели и акустическая проверка Meter2 из раннего бортжурнала пока не включены в публичную бета-версию. Синтез нагрузочный, скорость зависит от компьютера, текста и настроек.
 
-### Реальный тест на доступном железе
+### Обратная связь
+Если у вас всё получилось и вы начали пользоваться приложением, пожалуйста, напишите об этом! Даже короткое «всё работает» очень поможет развитию проекта. Если не получилось, укажите версию Windows, процессор, ОЗУ, на каком этапе проблема и текст ошибки (без личных данных и текста частной книги). [GitHub Issues](https://github.com/grusvitos-commits/ARIS-Reader/issues) · [Boosty](https://boosty.to/arisproject).
 
-| Показатель | Результат |
-|---|---:|
-| Процессор | Intel Core i5-4590, 4 ядра / 4 потока |
-| ОЗУ | 16 ГБ |
-| Видеокарта | NVIDIA GT 1030, 2 ГБ (синтез на CPU) |
-| Текст | 1 446 слов, 9 320 символов |
-| Аудио | 12:32, MP3 |
-| Фоновый режим | Одно ядро |
-| Полное время | 2 ч 51 мин 41 с |
-| Средняя загрузка CPU при синтезе | 24,1% от общей мощности процессора |
+## Credits / Авторство
 
-Компьютером во время эксперимента можно было продолжать пользоваться. Это реальные замеры одного запуска, а не обещание скорости. Подробности в [бортжурнале](DEVLOG.md).
+© 2026 ARIS Project — grusvitos-commits. Created with the assistance of Aris (ChatGPT). / Создано при участии Ариса (ChatGPT).
 
-### Дальнейшие планы
-
-Доработка интерфейса, неоднозначных ударений и определения ролей, тестирование разбивки книг по главам и возобновления обработки. Затем подготовка установщика для чистого Windows-ПК с загрузкой и проверкой моделей. Публичный выпуск после тестирования и проверки лицензий компонентов и весов моделей.
-
-Ваши отзывы и идеи приветствуются в [Issues](https://github.com/grusvitos-commits/ARIS-Reader/issues) и на [Boosty](https://boosty.to/arisproject). Блокнот Android развивается отдельно: [ARIS Notebook](https://github.com/grusvitos-commits/ARIS-Updates).
+[Usage terms / Условия использования](LICENSE.md) · [Third-party notices / Сторонние компоненты](THIRD_PARTY_NOTICES.md)

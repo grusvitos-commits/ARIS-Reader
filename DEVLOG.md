@@ -44,3 +44,10 @@ The entire processing run took about 13.7 times the resulting audio duration. Pe
 - Report wall time, audio duration, CPU and peak memory together. / Фиксировать время, длительность аудио, загрузку CPU и пиковое потребление ОЗУ.
 - Expand tests for ambiguous stress and dialogue roles. / Расширить тесты неоднозначных ударений и ролей.
 - Verify redistribution licenses and installation on a clean Windows system before publishing an installer. / Проверить лицензии и установку на чистой Windows перед выпуском.
+
+
+## 2026-12-30 — public beta 0.9.6 / публичная бета
+
+Release candidate: official VoiceDesign CPU synthesis, setup wizard, bilingual UI, direct speaker assignment/new character, audio metadata and exports. Installer and voices tested on the developer PC; independent clean Windows installations remain unverified. Earlier research pipeline experiments are not included in this beta.
+
+Подготовлена первая публичная бета: официальный VoiceDesign, мастер подготовки, два языка, ручное назначение и добавление героя, экспорт и метаданные. Проверена на ПК разработчика, независимая установка на чистой Windows пока не проверена. Ранний исследовательский конвейер не входит в эту сборку.
