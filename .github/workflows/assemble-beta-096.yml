@@ -1,0 +1,45 @@
+name: Assemble ARIS Reader 0.9.6 beta
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_ID: '503987275'
+      TAG: v0.9.6-beta.1
+      EXPECTED_SHA: eb61c3ccb5d8bcd0ae7e302567c0d44a1e96ee2fba1049ada2d01b1e0d6b142e
+      EXPECTED_BYTES: '34457114'
+      FILE: ARIS-Reader-Setup-0.9.6-beta.exe
+    steps:
+      - name: Verify draft, assemble and upload
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID"
+          gh api "$endpoint" >release.json
+          jq -e --arg tag "$TAG" '.draft == true and .prerelease == true and .tag_name == $tag' release.json >/dev/null
+          mkdir -p parts
+          : > "$FILE"
+          for idx in $(seq -w 0 16); do
+            name="ARIS-upload-part-$idx.bin"
+            id=$(jq -er --arg name "$name" '.assets[] | select(.name==$name and .state=="uploaded") | .id' release.json)
+            gh api "repos/$GITHUB_REPOSITORY/releases/assets/$id" -H 'Accept: application/octet-stream' > "parts/$name"
+            cat "parts/$name" >> "$FILE"
+          done
+          test "$(wc -c < "$FILE")" = "$EXPECTED_BYTES"
+          echo "$EXPECTED_SHA  $FILE" | sha256sum --check
+          if ! jq -e --arg n "$FILE" '.assets[] | select(.name==$n)' release.json >/dev/null; then
+            gh release upload "$TAG" "$FILE" --repo "$GITHUB_REPOSITORY"
+          fi
+          gh api "$endpoint" >release.json
+          jq -e --arg n "$FILE" --arg digest "sha256:$EXPECTED_SHA" --arg size "$EXPECTED_BYTES" '.assets[]|select(.name==$n and .digest==$digest and (.size|tostring)==$size and .state=="uploaded")' release.json >/dev/null
+          for idx in $(seq -w 0 16); do
+            name="ARIS-upload-part-$idx.bin"
+            id=$(jq -er --arg name "$name" '.assets[] | select(.name==$name and .state=="uploaded") | .id' release.json)
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$id"
+          done
+          echo "Verified original installer uploaded; draft remains unpublished."
