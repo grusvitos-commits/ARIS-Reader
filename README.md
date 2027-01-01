@@ -1,5 +1,7 @@
 # ARIS Reader · 0.9.6 Beta
 
+**[Официальный сайт / Official website](https://aris-project.grusvitos.chatgpt.site)**
+
 **Local audiobook studio for Windows | Локальная студия аудиокниг для Windows**
 
 [English](#english) · [Русский](#русский) · [User guide (EN)](docs/GUIDE_EN.md) · [Инструкция (RU)](docs/GUIDE_RU.md) · [Development log / Бортжурнал](DEVLOG.md) · [Boosty](https://boosty.to/arisproject)
